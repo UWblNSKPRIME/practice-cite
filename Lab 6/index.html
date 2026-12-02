@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог шести українських фільмів: жанри, роки, тривалість, сюжети та переходи до деталей.">
+  <meta name="author" content="Бабич Кирило">
+  <title>Каталог — Українське кіно</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a href="#main">Перейти до основного вмісту</a>
+  <header id="top" class="site-header">
+    <p><strong>Українське кіно</strong> — навчальний каталог</p>
+    <p>Бабич Кирило, група ІН-42/2. Лабораторна робота №3.</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html" aria-current="page">Каталог</a></li>
+        <li><a href="details.html">Фільм «Мавка. Лісова пісня»</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Каталог українських фільмів</h1>
+    <nav aria-label="Хлібні крихти"><ol><li aria-current="page">Каталог</li></ol></nav>
+    <nav aria-label="На цій сторінці">
+      <ul><li><a href="#author">Про автора</a></li><li><a href="#filters">Фільтри</a></li><li><a href="#catalog">Список фільмів</a></li></ul>
+    </nav>
+<article id="author" aria-labelledby="about-title">
+<h2 id="about-title">Про мене</h2>
+<p>Мене звати Кирило Бабич, я студент групи ІН-42/2. Люблю створювати невеликі проєкти та моди для ігор. Для цієї роботи обрано каталог українського кіно, структуру якого можна розширити фільтрацією та підключенням REST API.</p>
+<figure>
+<img src="images/avatar.png" srcset="images/avatar.png 336w" sizes="168px" alt="Порося в круглих сонцезахисних окулярах — аватар Кирила" title="Умовний аватар автора з лабораторної роботи №1" width="168" height="298" fetchpriority="high">
+<figcaption>Умовний аватар автора, використаний також у лабораторній роботі №1.</figcaption>
+</figure>
+</article>
+<section id="filters" aria-labelledby="filters-title">
+<h2 id="filters-title">Фільтри</h2>
+<p id="filters-note">Це макет форми для наступних робіт: надсилання параметрів поки не змінює перелік фільмів.</p>
+<form action="index.html#catalog" method="get" aria-describedby="filters-note">
+<fieldset>
+<legend>Пошук за жанром і статусом</legend>
+<p>
+<label for="genre">Жанр:</label>
+<select id="genre" name="genre">
+<option value="">Усі жанри</option>
+<option value="drama">Драма</option>
+<option value="history">Історичний</option>
+<option value="animation">Анімація</option>
+<option value="documentary">Документальний</option>
+<option value="thriller">Трилер</option>
+<option value="sci-fi">Фантастика</option>
+</select>
+</p>
+<p>
+<label for="watched-only">Лише переглянуті</label>
+<input type="checkbox" id="watched-only" name="watched-only">
+</p>
+<p>
+<button type="submit">Застосувати</button>
+</p>
+</fieldset>
+</form>
+</section>
+    <section id="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Список фільмів</h2>
+      <p>Усього: <data value="6">6 фільмів</data>.</p>
+      <p><strong>Навчальне обмеження:</strong> поки всі назви карток ведуть на одну демонстраційну сторінку — фільм «Мавка. Лісова пісня». Окремі деталі кожного фільму з’являться після підключення даних.</p>
+      <ul class="film-list">
+<li>
+<article class="card" id="film-1" aria-labelledby="film-1-title">
+<h3 id="film-1-title"><a href="details.html">Тіні забутих предків</a></h3>
+<figure class="card-poster">
+<img src="images/shadows-369.jpg" srcset="images/shadows-184.jpg 184w, images/shadows-369.jpg 369w" sizes="369px" alt="Постер фільму «Тіні забутих предків»" title="Постер фільму «Тіні забутих предків», 1965" width="369" height="270" loading="lazy">
+<figcaption>Постер фільму «Тіні забутих предків». <a href="https://en.wikipedia.org/wiki/Shadows_of_Forgotten_Ancestors">Джерело: Вікіпедія</a>.</figcaption>
+</figure>
+<p class="card-genre">Жанр: Драма</p>
+<p>Рік: <time datetime="1965">1965</time></p>
+<p>Тривалість: <data value="97">97 хв</data></p>
+<p>Сюжет: Історія кохання Івана та Марічки на тлі гуцульських традицій і родинної ворожнечі.</p>
+<p>Статус: переглянуто</p>
+</article>
+</li>
+<li>
+<article class="card" id="film-2" aria-labelledby="film-2-title">
+<h3 id="film-2-title"><a href="details.html">Довбуш</a></h3>
+<figure class="card-poster">
+<img src="images/dovbush-300.jpg" srcset="images/dovbush-150.jpg 150w, images/dovbush-300.jpg 300w" sizes="300px" alt="Постер фільму «Довбуш»" title="Постер фільму «Довбуш», 2023" width="300" height="426" loading="lazy">
+<figcaption>Постер фільму «Довбуш». <a href="https://uk.wikipedia.org/wiki/Довбуш_(фільм)">Джерело: Вікіпедія</a>.</figcaption>
+</figure>
+<p class="card-genre">Жанр: Історичний</p>
+<p>Рік: <time datetime="2023">2023</time></p>
+<p>Тривалість: <data value="124">124 хв</data></p>
+<p>Сюжет: Легенда про ватажка опришків Олексу Довбуша, що бореться за свободу Карпат.</p>
+<p>Статус: переглянуто</p>
+</article>
+</li>
+<li>
+<article class="card" id="film-3" aria-labelledby="film-3-title">
+<h3 id="film-3-title"><a href="details.html">Мавка. Лісова пісня</a></h3>
+<figure class="card-poster">
+<img src="images/mavka-723.jpg" srcset="images/mavka-361.jpg 361w, images/mavka-723.jpg 723w" sizes="361px" alt="Постер мультфільму «Мавка. Лісова пісня»" title="Постер мультфільму «Мавка. Лісова пісня», 2023" width="361" height="511" loading="lazy">
+<figcaption>Постер мультфільму «Мавка. Лісова пісня». <a href="https://en.wikipedia.org/wiki/Mavka:_The_Forest_Song">Джерело: Вікіпедія</a>.</figcaption>
+</figure>
+<p class="card-genre">Жанр: Анімація</p>
+<p>Рік: <time datetime="2023">2023</time></p>
+<p>Тривалість: <data value="99">99 хв</data></p>
+<p>Сюжет: Мавка закохується у людину-музиканта Лукаша і має обрати між коханням та обовʼязком хранительки лісу.</p>
+<p>Статус: заплановано</p>
+</article>
+</li>
+<li>
+<article class="card" id="film-4" aria-labelledby="film-4-title">
+<h3 id="film-4-title"><a href="details.html">20 днів у Маріуполі</a></h3>
+<figure class="card-poster">
+<img src="images/mariupol-265.jpg" srcset="images/mariupol-132.jpg 132w, images/mariupol-265.jpg 265w" sizes="265px" alt="Постер документального фільму «20 днів у Маріуполі»" title="Постер фільму «20 днів у Маріуполі», 2023" width="265" height="379" loading="lazy">
+<figcaption>Постер фільму «20 днів у Маріуполі». <a href="https://en.wikipedia.org/wiki/20_Days_in_Mariupol">Джерело: Вікіпедія</a>.</figcaption>
+</figure>
+<p class="card-genre">Жанр: Документальний</p>
+<p>Рік: <time datetime="2023">2023</time></p>
+<p>Тривалість: <data value="94">94 хв</data></p>
+<p>Сюжет: Хроніка перших тижнів облоги Маріуполя очима журналістів, що лишилися в місті.</p>
+<p>Статус: переглянуто</p>
+</article>
+</li>
+<li>
+<article class="card" id="film-5" aria-labelledby="film-5-title">
+<h3 id="film-5-title"><a href="details.html">Племʼя</a></h3>
+<figure class="card-poster">
+<img src="images/tribe-260.jpg" srcset="images/tribe-130.jpg 130w, images/tribe-260.jpg 260w" sizes="260px" alt="Постер фільму «Племʼя»" title="Постер фільму «Племʼя», 2014" width="260" height="378" loading="lazy">
+<figcaption>Постер фільму «Племʼя». <a href="https://en.wikipedia.org/wiki/The_Tribe_(2014_film)">Джерело: Вікіпедія</a>.</figcaption>
+</figure>
+<p class="card-genre">Жанр: Трилер</p>
+<p>Рік: <time datetime="2014">2014</time></p>
+<p>Тривалість: <data value="132">132 хв</data></p>
+<p>Сюжет: Глухий підліток потрапляє до інтернату, де панують ієрархія, насильство й перше кохання.</p>
+<p>Статус: заплановано</p>
+</article>
+</li>
+<li>
+<article class="card" id="film-6" aria-labelledby="film-6-title">
+<h3 id="film-6-title"><a href="details.html">Атлантида</a></h3>
+<figure class="card-poster">
+<img src="images/atlantis-271.jpg" srcset="images/atlantis-135.jpg 135w, images/atlantis-271.jpg 271w" sizes="271px" alt="Постер фільму «Атлантида»" title="Постер фільму «Атлантида», 2019" width="271" height="368" loading="lazy">
+<figcaption>Постер фільму «Атлантида». <a href="https://en.wikipedia.org/wiki/Atlantis_(2019_film)">Джерело: Вікіпедія</a>.</figcaption>
+</figure>
+<p class="card-genre">Жанр: Фантастика</p>
+<p>Рік: <time datetime="2019">2019</time></p>
+<p>Тривалість: <data value="108">108 хв</data></p>
+<p>Сюжет: Антиутопія про Донбас після перемоги: волонтер і колишній військовий шукають надію серед руїн.</p>
+<p>Статус: переглянуто</p>
+</article>
+</li>
+      </ul>
+    </section>
+  </main>
+  <footer id="contacts" class="site-footer">
+    <p>Автор: Бабич Кирило, група ІН-42/2.</p>
+    <p>© <time datetime="2026">2026</time> Навчальний проєкт «Українське кіно». Права на постери належать їхнім правовласникам.</p>
+    <p><a href="about.html#contact">Навчальний контакт</a> · <a href="images/sources.md">Джерела зображень та умови використання</a> · <a href="#top">До початку сторінки</a></p>
+      <p><a href="admin.html">Адміністрування</a></p>
+  </footer>
+</body>
+</html>
+
+
