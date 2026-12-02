@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог фільмів — Українське кіно | ЛР №8</title>
+  <meta name="description" content="Динамічний каталог українського кіно на JavaScript.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a href="#main">Перейти до основного вмісту</a>
+
+  <header id="top" class="site-header">
+    <p><strong>Українське кіно — навчальний каталог</strong></p>
+    <p id="favorites-counter" aria-live="polite">У вибраному 0 фільмів</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html" aria-current="page">Каталог</a></li>
+        <li><a href="details.html?id=film-3">Фільм «Мавка. Лісова пісня»</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1>Каталог фільмів</h1>
+    <noscript>
+      <p>Для відображення динамічного каталогу увімкніть JavaScript у браузері.</p>
+    </noscript>
+
+    <section id="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Усі фільми</h2>
+      <ul id="catalog-list"></ul>
+    </section>
+
+    <template id="film-card-template">
+      <li>
+        <article class="card">
+          <h3 class="card__title"><a href="#">Назва</a></h3>
+          <img class="card__image" src="images/shadows-369.jpg" alt="" width="369" height="270" loading="lazy">
+          <p class="card-genre">Жанр</p>
+          <p class="card__description" hidden></p>
+          <p><data class="card__duration" value="0">0 хв</data> · <time class="card__date" datetime="2026-01-01"></time></p>
+          <p class="card__status"></p>
+          <div class="card__actions">
+            <button type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+            <button type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+          </div>
+        </article>
+      </li>
+    </template>
+  </main>
+
+  <footer id="contacts" class="site-footer">
+    <h2>Контакти</h2>
+    <address>
+      <p>Автор: Бабич Кирило, група ІН-42/2.</p>
+      <p>Електронна пошта: <a href="mailto:kyrylo.babych@example.edu.ua">kyrylo.babych@example.edu.ua</a></p>
+    </address>
+    <p><a href="admin.html">Адміністрування</a></p>
+    <p>© <time datetime="2026">2026</time> Каталог «Українське кіно».</p>
+    <p><a href="#top">Повернутися догори</a></p>
+  </footer>
+</body>
+</html>
