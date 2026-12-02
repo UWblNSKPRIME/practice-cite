@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адміністрування — Українське кіно | ЛР №4</title>
+  <meta name="description" content="Навчальна сторінка адміністрування каталогу українського кіно: таблиця фільмів та форма додавання.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+</head>
+<body>
+  <a href="#main">Перейти до основного вмісту</a>
+
+  <header id="top" class="site-header">
+    <p><strong>Українське кіно — навчальний каталог</strong></p>
+    <p>Бабич Кирило, група ІН-42/2. Лабораторна робота №4.</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="details.html">Фільм «Мавка. Лісова пісня»</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1>Адміністрування каталогу</h1>
+    <p>Ця сторінка є навчальною імітацією адміністративного інтерфейсу. У статичному проєкті вона не захищена паролем: справжній контроль доступу та остаточна перевірка даних виконуються на сервері.</p>
+
+    <section aria-labelledby="catalog-table-title">
+      <h2 id="catalog-table-title">Елементи каталогу</h2>
+      <table>
+        <caption>Перелік фільмів у каталозі</caption>
+        <thead>
+          <tr>
+            <th scope="col">Назва</th>
+            <th scope="col">Жанр</th>
+            <th scope="col">Тривалість, хв</th>
+            <th scope="col">Статус</th>
+            <th scope="col">Дії</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Тіні забутих предків</th>
+            <td>Драма</td>
+            <td><data value="97">97</data></td>
+            <td>переглянуто</td>
+            <td><a href="admin-edit.html">Редагувати «Тіні забутих предків»</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Довбуш</th>
+            <td>Історичний</td>
+            <td><data value="124">124</data></td>
+            <td>переглянуто</td>
+            <td><a href="admin-edit.html">Редагувати «Довбуш»</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Мавка. Лісова пісня</th>
+            <td>Анімація</td>
+            <td><data value="99">99</data></td>
+            <td>переглянуто</td>
+            <td><a href="admin-edit.html">Редагувати «Мавка. Лісова пісня»</a></td>
+          </tr>
+          <tr>
+            <th scope="row">20 днів у Маріуполі</th>
+            <td>Документальний</td>
+            <td><data value="95">95</data></td>
+            <td>не переглянуто</td>
+            <td><a href="admin-edit.html">Редагувати «20 днів у Маріуполі»</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="add-form-title">
+      <h2 id="add-form-title">Додати новий фільм</h2>
+      <form id="item-form" action="admin.html" method="get">
+        <fieldset>
+          <legend>Основні дані</legend>
+          <p>
+            <label for="film-title">Назва фільму</label><br>
+            <input id="film-title" name="title" type="text" required minlength="2" maxlength="120" autocomplete="off">
+          </p>
+          <p>
+            <label for="film-code">Код позиції</label><br>
+            <input id="film-code" name="code" type="text" required pattern="[A-Z]{2}-[0-9]{3}" aria-describedby="film-code-hint">
+          </p>
+          <p id="film-code-hint">Формат: дві великі латинські літери, дефіс і три цифри, наприклад FM-014.</p>
+          <p>
+            <label for="film-genre">Жанр</label><br>
+            <select id="film-genre" name="genre" required>
+              <option value="">Оберіть жанр</option>
+              <option value="drama">Драма</option>
+              <option value="history">Історичний</option>
+              <option value="animation">Анімація</option>
+              <option value="documentary">Документальний</option>
+              <option value="thriller">Трилер</option>
+              <option value="sci-fi">Фантастика</option>
+            </select>
+          </p>
+          <p>
+            <label for="film-duration">Тривалість, хв</label><br>
+            <input id="film-duration" name="durationMin" type="number" required min="1" max="600" step="1">
+          </p>
+          <p>
+            <label for="film-year">Рік виходу</label><br>
+            <input id="film-year" name="releaseYear" type="number" required min="1920" max="2030" step="1">
+          </p>
+          <p>
+            <label for="film-added">Дата додавання</label><br>
+            <input id="film-added" name="addedAt" type="date" min="2024-01-01" max="2027-12-31" required aria-describedby="film-added-hint">
+          </p>
+          <p id="film-added-hint">Дата від 2024-01-01 до 2027-12-31.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Опис і наявність</legend>
+          <p>
+            <label for="film-poster">Постер</label><br>
+            <input id="film-poster" name="posterFile" type="file" accept="image/jpeg,image/webp,image/png" aria-describedby="film-poster-hint">
+          </p>
+          <p id="film-poster-hint">Файл JPEG, WebP або PNG. Поле не обов'язкове.</p>
+          <p>
+            <label for="film-description">Короткий сюжет</label><br>
+            <textarea id="film-description" name="description" rows="4" cols="40" maxlength="1000"></textarea>
+          </p>
+          <p>
+            <label>
+              <input type="checkbox" name="watched" value="true">
+              Переглянуто
+            </label>
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Додати</button>
+          <button type="reset">Очистити</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contacts" class="site-footer">
+    <h2>Контакти</h2>
+    <address>
+      <p>Автор: Бабич Кирило, група ІН-42/2.</p>
+      <p>Електронна пошта: <a href="mailto:kyrylo.babych@example.edu.ua">kyrylo.babych@example.edu.ua</a></p>
+    </address>
+    <p><a href="admin.html" aria-current="page">Адміністрування</a></p>
+    <p>© <time datetime="2026">2026</time> Каталог «Українське кіно».</p>
+    <p><a href="#top">Повернутися догори</a></p>
+  </footer>
+</body>
+</html>
