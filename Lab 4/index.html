@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Каталог фільмів та серіалів: постери, жанри, рік, тривалість, сюжет, ознака переглянуто. Лабораторна робота №2.">
+<title>Фільми та серіали — каталог | Лаб №2</title>
+</head>
+<body>
+
+<header id="top">
+<h1>Фільми та серіали — каталог</h1>
+<p>Автор: студент. Семестровий проєкт — колекція фільмів з постерами, жанрами та тривалістю.</p>
+<nav aria-label="Головна навігація">
+<ul>
+<li><a href="#about">Про мене</a></li>
+<li><a href="#filters">Фільтри</a></li>
+<li><a href="#catalog">Каталог</a></li>
+<li><a href="#contacts">Контакти</a></li>
+</ul>
+</nav>
+</header>
+
+<main id="main">
+
+<article id="about" aria-labelledby="about-title">
+<h2 id="about-title">Про мене</h2>
+<p>Мене звати Олександр, я студент 2 курсу. Цікавлюся кіно, веброзробкою та українським кінематографом. Цей каталог — мій семестровий проєкт.</p>
+<figure>
+<img src="https://picsum.photos/seed/author/800/500" srcset="https://picsum.photos/seed/author/400/250 400w, https://picsum.photos/seed/author/800/500 800w" sizes="(max-width: 600px) 400px, 800px" alt="Умовне фото автора каталогу з камерою" title="Автор проєкту" width="800" height="500" fetchpriority="high">
+<figcaption>Автор проєкту за переглядом фільмів</figcaption>
+</figure>
+</article>
+
+<section id="filters" aria-labelledby="filters-title">
+<h2 id="filters-title">Фільтри</h2>
+<form action="#" method="get">
+<fieldset>
+<legend>Пошук за жанром і статусом</legend>
+<p>
+<label for="genre">Жанр:</label>
+<select id="genre" name="genre">
+<option value="">Усі жанри</option>
+<option value="drama">Драма</option>
+<option value="history">Історичний</option>
+<option value="animation">Анімація</option>
+<option value="documentary">Документальний</option>
+<option value="thriller">Трилер</option>
+<option value="sci-fi">Фантастика</option>
+</select>
+</p>
+<p>
+<label for="watched-only">Лише переглянуті</label>
+<input type="checkbox" id="watched-only" name="watched-only">
+</p>
+<p>
+<button type="submit">Застосувати</button>
+</p>
+</fieldset>
+</form>
+</section>
+
+<section id="catalog" aria-labelledby="catalog-title">
+<h2 id="catalog-title">Каталог фільмів</h2>
+<p>Усього: <data value="6">6 фільмів</data></p>
+
+<ul>
+<li>
+<article class="card" id="film-1" aria-labelledby="film-1-title">
+<h3 id="film-1-title">Тіні забутих предків</h3>
+<figure class="card-poster">
+<img src="https://picsum.photos/seed/shadows/400/600" srcset="https://picsum.photos/seed/shadows/400/600 400w, https://picsum.photos/seed/shadows/800/1200 800w" sizes="(max-width: 600px) 400px, 800px" alt="Постер фільму Тіні забутих предків: карпатські гори" title="Постер: Тіні забутих предків" width="400" height="600" loading="lazy">
+<figcaption>Постер фільму</figcaption>
+</figure>
+<p class="card-genre">Жанр: Драма</p>
+<p>Рік: <time datetime="1965">1965</time></p>
+<p>Тривалість: <data value="97">97 хв</data></p>
+<p>Сюжет: Історія кохання Івана та Марічки на тлі гуцульських традицій і родинної ворожнечі.</p>
+<p>Статус: переглянуто</p>
+</article>
+</li>
+
+<li>
+<article class="card" id="film-2" aria-labelledby="film-2-title">
+<h3 id="film-2-title">Довбуш</h3>
+<figure class="card-poster">
+<img src="https://picsum.photos/seed/dovbush/400/600" srcset="https://picsum.photos/seed/dovbush/400/600 400w, https://picsum.photos/seed/dovbush/800/1200 800w" sizes="(max-width: 600px) 400px, 800px" alt="Постер фільму Довбуш: опришок у горах" title="Постер: Довбуш" width="400" height="600" loading="lazy">
+<figcaption>Постер фільму</figcaption>
+</figure>
+<p class="card-genre">Жанр: Історичний</p>
+<p>Рік: <time datetime="2023">2023</time></p>
+<p>Тривалість: <data value="124">124 хв</data></p>
+<p>Сюжет: Легенда про ватажка опришків Олексу Довбуша, що бореться за свободу Карпат.</p>
+<p>Статус: переглянуто</p>
+</article>
+</li>
+
+<li>
+<article class="card" id="film-3" aria-labelledby="film-3-title">
+<h3 id="film-3-title">Мавка. Лісова пісня</h3>
+<figure class="card-poster">
+<img src="https://picsum.photos/seed/mavka/400/600" srcset="https://picsum.photos/seed/mavka/400/600 400w, https://picsum.photos/seed/mavka/800/1200 800w" sizes="(max-width: 600px) 400px, 800px" alt="Постер мультфільму Мавка: лісова німфа у чарівному лісі" title="Постер: Мавка" width="400" height="600" loading="lazy">
+<figcaption>Постер фільму</figcaption>
+</figure>
+<p class="card-genre">Жанр: Анімація</p>
+<p>Рік: <time datetime="2023">2023</time></p>
+<p>Тривалість: <data value="99">99 хв</data></p>
+<p>Сюжет: Мавка закохується у людину-музиканта Лукаша і має обрати між коханням та обовʼязком хранительки лісу.</p>
+<p>Статус: заплановано</p>
+</article>
+</li>
+
+<li>
+<article class="card" id="film-4" aria-labelledby="film-4-title">
+<h3 id="film-4-title">20 днів у Маріуполі</h3>
+<figure class="card-poster">
+<img src="https://picsum.photos/seed/mariupol/400/600" srcset="https://picsum.photos/seed/mariupol/400/600 400w, https://picsum.photos/seed/mariupol/800/1200 800w" sizes="(max-width: 600px) 400px, 800px" alt="Постер документального фільму 20 днів у Маріуполі" title="Постер: 20 днів у Маріуполі" width="400" height="600" loading="lazy">
+<figcaption>Постер фільму</figcaption>
+</figure>
+<p class="card-genre">Жанр: Документальний</p>
+<p>Рік: <time datetime="2023">2023</time></p>
+<p>Тривалість: <data value="94">94 хв</data></p>
+<p>Сюжет: Хроніка перших тижнів облоги Маріуполя очима журналістів, що лишилися в місті.</p>
+<p>Статус: переглянуто</p>
+</article>
+</li>
+
+<li>
+<article class="card" id="film-5" aria-labelledby="film-5-title">
+<h3 id="film-5-title">Племʼя</h3>
+<figure class="card-poster">
+<img src="https://picsum.photos/seed/tribe/400/600" srcset="https://picsum.photos/seed/tribe/400/600 400w, https://picsum.photos/seed/tribe/800/1200 800w" sizes="(max-width: 600px) 400px, 800px" alt="Постер фільму Племʼя: інтернат для молоді" title="Постер: Племʼя" width="400" height="600" loading="lazy">
+<figcaption>Постер фільму</figcaption>
+</figure>
+<p class="card-genre">Жанр: Трилер</p>
+<p>Рік: <time datetime="2014">2014</time></p>
+<p>Тривалість: <data value="132">132 хв</data></p>
+<p>Сюжет: Глухий підліток потрапляє до інтернату, де панують ієрархія, насильство й перше кохання.</p>
+<p>Статус: заплановано</p>
+</article>
+</li>
+
+<li>
+<article class="card" id="film-6" aria-labelledby="film-6-title">
+<h3 id="film-6-title">Атлантида</h3>
+<figure class="card-poster">
+<img src="https://picsum.photos/seed/atlantis/400/600" srcset="https://picsum.photos/seed/atlantis/400/600 400w, https://picsum.photos/seed/atlantis/800/1200 800w" sizes="(max-width: 600px) 400px, 800px" alt="Постер фільму Атлантида: зруйнований схід України" title="Постер: Атлантида" width="400" height="600" loading="lazy">
+<figcaption>Постер фільму</figcaption>
+</figure>
+<p class="card-genre">Жанр: Фантастика</p>
+<p>Рік: <time datetime="2019">2019</time></p>
+<p>Тривалість: <data value="108">108 хв</data></p>
+<p>Сюжет: Антиутопія про Донбас після перемоги: волонтер і колишній військовий шукають надію серед руїн.</p>
+<p>Статус: переглянуто</p>
+</article>
+</li>
+</ul>
+</section>
+
+<section id="dream" aria-labelledby="dream-title">
+<h2 id="dream-title">Моя мрія подорожі</h2>
+<p>Мрію відвідати Одеський кінофестиваль і Канни, щоб побачити премʼєри українського кіно на великому екрані.</p>
+</section>
+
+<aside aria-labelledby="facts-title">
+<h2 id="facts-title">Цікаві факти</h2>
+<blockquote>
+<p>«Кіно — це правда 24 кадри за секунду».</p>
+<cite>Жан-Люк Годар</cite>
+</blockquote>
+<p>Посилання: <a href="https://www.imdb.com" hreflang="en">IMDb</a></p>
+</aside>
+
+</main>
+
+<footer id="contacts">
+<h2>Контакти</h2>
+<address>
+<p>Автор: Олександр</p>
+<p>Email: <a href="mailto:student@example.com">student@example.com</a></p>
+</address>
+<p>© <time datetime="2026">2026</time> Каталог «Фільми та серіали». Усі права захищено.</p>
+<p><a href="#top">Повернутися догори</a></p>
+</footer>
+
+</body>
+</html>
