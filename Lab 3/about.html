@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Інструкція користування каталогом, плани розвитку, власний відеоогляд Мавки, відповіді на запитання та контакт автора.">
+  <meta name="author" content="Бабич Кирило">
+  <title>Про проєкт — Українське кіно</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+  <a href="#main">Перейти до основного вмісту</a>
+  <header id="top" class="site-header">
+    <p><strong>Українське кіно</strong> — навчальний каталог</p>
+    <p>Бабич Кирило, група ІН-42/2. Лабораторна робота №3.</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="details.html">Фільм «Мавка. Лісова пісня»</a></li>
+        <li><a href="about.html" aria-current="page">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <nav aria-label="Хлібні крихти">
+      <ol><li><a href="index.html">Каталог</a></li><li aria-current="page">Про проєкт</li></ol>
+    </nav>
+    <h1>Про проєкт «Українське кіно»</h1>
+    <p>Мета каталогу — зібрати короткі відомості про українські фільми та навчитися будувати доступний багатосторінковий сайт засобами <abbr title="HyperText Markup Language, мова гіпертекстової розмітки">HTML</abbr>5. Це продовження лабораторної роботи №2, виконане <strong>без CSS і JavaScript</strong>.</p>
+    <nav aria-label="На цій сторінці">
+      <ul>
+        <li><a href="#guide">Як користуватися каталогом</a></li>
+        <li><a href="#plans">Плани розвитку</a></li>
+        <li><a href="#overview">Відеоогляд</a></li>
+        <li><a href="#faq">Часті запитання</a></li>
+        <li><a href="#contact">Контакт автора</a></li>
+      </ul>
+    </nav>
+    <section id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Як користуватися каталогом</h2>
+      <ol>
+        <li>Відкрийте <a href="index.html#catalog">список фільмів</a> і прочитайте назви та короткі описи.</li>
+        <li>Перегляньте жанр, рік виходу, тривалість і статус у картці.</li>
+        <li>Натисніть назву картки, щоб перейти на демонстраційну сторінку фільму «Мавка. Лісова пісня».</li>
+        <li>На сторінці деталей перейдіть до характеристик або таблиці через меню «На цій сторінці».</li>
+        <li>Поверніться до каталогу через основне меню або посилання під описом фільму.</li>
+      </ol>
+      <p>Поки всі картки відкривають один приклад деталей. Форма фільтрів є макетом і не змінює список.</p>
+    </section>
+    <section id="plans" aria-labelledby="plans-title">
+      <h2 id="plans-title">Можливості наступних робіт</h2>
+      <ul>
+        <li>Адаптивне оформлення за допомогою CSS.</li>
+        <li>Пошук за назвою, фільтрація за жанром і статусом перегляду.</li>
+        <li>Сортування за роком виходу та тривалістю.</li>
+        <li>Завантаження фільмів із <abbr title="Representational State Transfer Application Programming Interface">REST API</abbr> та окремі деталі кожного запису.</li>
+        <li>Форми реєстрації, входу та персональний список перегляду.</li>
+        <li>Спільні шаблони шапки, меню й підвалу замість ручного дублювання.</li>
+      </ul>
+    </section>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Навчальний відеоогляд «Мавки»</h2>
+      <p id="overview-description">Власний 18-секундний графічний огляд: три титри про фільм, його героїв і тему вибору. <strong>Відео без звуку</strong>, без кадрів оригінального мультфільму та без сторонньої музики. Це не офіційний трейлер.</p>
+      <figure>
+        <video controls width="640" height="360" preload="metadata" poster="media/overview.jpg" aria-labelledby="overview-title" aria-describedby="overview-description">
+          <source src="media/overview.webm" type="video/webm">
+          <source src="media/overview.mp4" type="video/mp4">
+          <track kind="captions" src="media/overview.uk.vtt" srclang="uk" label="Українська — текст титрів" default>
+          <p>Браузер не підтримує вбудоване відео. <a href="media/overview.mp4">Завантажити відеоогляд у MP4</a> або <a href="#transcript">прочитати текстову версію огляду</a>.</p>
+        </video>
+        <figcaption>Графічний відеоогляд, створений спеціально для цієї лабораторної роботи. Два формати: WebM і MP4.</figcaption>
+      </figure>
+      <p><a href="media/overview.mp4" download>Завантажити MP4</a> · <a href="media/overview.webm" download>Завантажити WebM</a> · <a href="media/overview.uk.vtt">Відкрити текстову доріжку WebVTT</a>.</p>
+      <section id="transcript" aria-labelledby="transcript-title">
+        <h3 id="transcript-title">Текстова версія відео</h3>
+        <ol>
+          <li><time datetime="PT0S">00:00</time>–<time datetime="PT6S">00:06</time>: «Мавка. Лісова пісня». Українська анімація, 2023 рік. Тривалість фільму — 99 хвилин.</li>
+          <li><time datetime="PT6S">00:06</time>–<time datetime="PT12S">00:12</time>: Мавка береже ліс. Музикант Лукаш відкриває їй світ людей.</li>
+          <li><time datetime="PT12S">00:12</time>–<time datetime="PT18S">00:18</time>: Кохання та відповідальність. Чи можна зберегти гармонію двох світів?</li>
+        </ol>
+        <p>На тлі кожного титру — умовні силуети дерев і місяць. Звуковий супровід відсутній; уся змістова інформація наведена вище.</p>
+      </section>
+      <p>Вихідні матеріали та умови використання: <a href="media/sources.md">опис створення відео</a>. Для перевірки субтитрів відкривайте сайт через локальний HTTP-сервер: браузер може обмежувати завантаження WebVTT через <code>file://</code>.</p>
+    </section>
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Часті запитання</h2>
+      <details name="faq" open>
+        <summary>Чому сторінки не мають стилів?</summary>
+        <p>У цій роботі перевіряється змістова структура HTML. Оформлення CSS буде додано в наступних темах.</p>
+      </details>
+      <details name="faq">
+        <summary>Чому всі картки відкривають «Мавку»?</summary>
+        <p>Це дозволене завданням навчальне спрощення. Після підключення JavaScript і даних сторінка деталей відображатиме обраний фільм.</p>
+      </details>
+      <details name="faq">
+        <summary>Як користуватися сайтом із клавіатури?</summary>
+        <p>Tab переходить до наступного інтерактивного елемента, Shift+Tab — до попереднього. Enter активує посилання, Enter або пробіл розгортає запитання. Перший пункт дозволяє перейти безпосередньо до основного вмісту.</p>
+      </details>
+      <details name="faq">
+        <summary>Чи можна використовувати всі постери без дозволу?</summary>
+        <p>Ні. Вікіпедія містить і невільні зображення. <a href="images/sources.md">Джерела та застереження щодо прав на постери</a> потрібно перевірити перед публікацією. Власне навчальне відео не використовує цих постерів.</p>
+      </details>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Навчальний контакт автора</h2>
+      <address>
+        <p>Бабич Кирило, група ІН-42/2.</p>
+        <p>Email для демонстрації розмітки: <a href="mailto:kyrylo.babych@example.com">kyrylo.babych@example.com</a>.</p>
+      </address>
+      <p>Домен <code>example.com</code> використано лише як навчальний приклад. Це не справжня скринька автора; перед публікацією її потрібно замінити власною адресою.</p>
+    </section>
+  </main>
+  <footer id="contacts" class="site-footer">
+    <p>Автор: Бабич Кирило, група ІН-42/2.</p>
+    <p>© <time datetime="2026">2026</time> Навчальний проєкт «Українське кіно». Права на постери належать їхнім правовласникам.</p>
+    <p><a href="about.html#contact">Навчальний контакт</a> · <a href="images/sources.md">Джерела зображень та умови використання</a> · <a href="#top">До початку сторінки</a></p>
+  </footer>
+</body>
+</html>
