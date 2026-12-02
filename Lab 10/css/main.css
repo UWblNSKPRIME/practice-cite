@@ -1,0 +1,573 @@
+@layer reset, base, components, utilities;
+
+/* ==========================================================================
+   1. Reset
+   ========================================================================== */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  img,
+  picture,
+  video {
+    max-inline-size: 100%;
+    block-size: auto;
+    display: block;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+/* ==========================================================================
+   2. Design Tokens & Base Styles
+   ========================================================================== */
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    /* Colors - Light Theme */
+    --color-bg: #f7f8fa;
+    --color-surface: #ffffff;
+    --color-surface-alt: #eef1f6;
+    --color-text: #18202c;
+    --color-text-muted: #526071;
+    --color-accent: #6d28d9;
+    --color-accent-contrast: #ffffff;
+    --color-border: #6b7280;
+    --color-focus: #2563eb;
+    --color-error: #b91c1c;
+    --color-success: #15803d;
+
+    /* Typography */
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-heading: Georgia, "Times New Roman", serif;
+
+    /* Spacing Scale */
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2.5rem;
+
+    /* Radius & Shadow */
+    --radius-s: 6px;
+    --radius-card: 12px;
+    --shadow-card: 0 2px 8px rgb(24 32 44 / 0.08);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #11151d;
+      --color-surface: #1b2230;
+      --color-surface-alt: #242d3d;
+      --color-text: #edf1f7;
+      --color-text-muted: #a6b2c4;
+      --color-accent: #a78bfa;
+      --color-accent-contrast: #11151d;
+      --color-border: #8b95a5;
+      --color-focus: #60a5fa;
+      --color-error: #f87171;
+      --color-success: #4ade80;
+      --shadow-card: 0 2px 12px rgb(0 0 0 / 0.35);
+    }
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    padding-inline: var(--space-m);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    line-height: 1.25;
+    margin-block: var(--space-m) var(--space-s);
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  p,
+  ul,
+  ol,
+  dl {
+    max-inline-size: 65ch;
+    margin-block: 0 var(--space-m);
+  }
+
+  a {
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    max-inline-size: 65ch;
+    border-collapse: collapse;
+    margin-block: var(--space-m);
+    background-color: var(--color-surface);
+  }
+
+  caption {
+    font-weight: 700;
+    text-align: start;
+    margin-block-end: var(--space-s);
+  }
+
+  th,
+  td {
+    padding: var(--space-s) var(--space-m);
+    border: 1px solid var(--color-border);
+    text-align: start;
+  }
+
+  thead th {
+    background-color: var(--color-surface-alt);
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: var(--color-surface-alt);
+  }
+
+  td data {
+    display: block;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Definition List */
+  dt {
+    font-weight: 700;
+    margin-block-start: var(--space-s);
+  }
+
+  dd {
+    margin-inline-start: var(--space-m);
+    color: var(--color-text-muted);
+  }
+
+  /* Details / Summary */
+  details {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    padding: var(--space-s) var(--space-m);
+    margin-block-end: var(--space-s);
+    max-inline-size: 65ch;
+  }
+
+  summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  summary::marker {
+    color: var(--color-accent);
+  }
+}
+
+/* ==========================================================================
+   3. Components
+   ========================================================================== */
+@layer components {
+  .site-header,
+  .site-footer {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--space-m);
+    margin-block: var(--space-m);
+  }
+
+  nav[aria-label="Основна навігація"] ul {
+    list-style: none;
+    padding-inline-start: 0;
+    margin-block: var(--space-s) 0;
+  }
+
+  nav[aria-label="Основна навігація"] li {
+    display: inline-block;
+    margin-inline-end: var(--space-m);
+  }
+
+  nav[aria-label="Основна навігація"] a[aria-current="page"] {
+    font-weight: 700;
+    text-decoration-thickness: 3px;
+  }
+
+  /* Breadcrumbs */
+  nav[aria-label="Хлібні крихти"] ol {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+
+  nav[aria-label="Хлібні крихти"] li {
+    display: inline;
+  }
+
+  nav[aria-label="Хлібні крихти"] li + li::before {
+    content: " › ";
+    color: var(--color-text-muted);
+    padding-inline: var(--space-xs);
+  }
+
+  /* Catalog Cards */
+  .card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-m);
+    margin-block-end: var(--space-m);
+    max-inline-size: 42ch;
+  }
+
+  .card img {
+    border-radius: var(--radius-s);
+    max-block-size: 320px;
+    object-fit: cover;
+  }
+
+  .card__genre,
+  .card-genre {
+    display: inline-block;
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    padding: var(--space-xs) var(--space-s);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .card data {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    border-radius: var(--radius-s);
+    padding: 0.1rem var(--space-s);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  /* Forms */
+  form {
+    max-inline-size: 50ch;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--space-m);
+    margin-block: var(--space-m);
+  }
+
+  fieldset {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    padding: var(--space-m);
+    margin-block-end: var(--space-m);
+  }
+
+  legend {
+    font-weight: 700;
+    padding-inline: var(--space-xs);
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  input[type="file"],
+  select,
+  textarea {
+    width: 100%;
+    padding: var(--space-s);
+    margin-block-start: var(--space-xs);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-bg);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-accent);
+  }
+
+  input:user-invalid,
+  select:user-invalid,
+  textarea:user-invalid {
+    border-color: var(--color-error);
+    border-width: 3px;
+  }
+
+  [id$="-hint"] {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin-block-start: var(--space-xs);
+  }
+
+  button[type="submit"],
+  button[type="reset"] {
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius-s);
+    border: 2px solid var(--color-accent);
+    cursor: pointer;
+    font-weight: 700;
+    margin-inline-end: var(--space-s);
+  }
+
+  button[type="submit"] {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  button[type="reset"] {
+    background-color: transparent;
+    color: var(--color-accent);
+  }
+
+  button[type="submit"]:hover,
+  button[type="reset"]:hover {
+    opacity: 0.9;
+  }
+}
+
+/* ==========================================================================
+   4. Flexbox Layout (Lab 6)
+   ========================================================================== */
+@layer components {
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+  }
+
+  nav[aria-label="Основна навігація"] ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+  }
+
+  nav[aria-label="Основна навігація"] li {
+    margin-inline-end: 0;
+  }
+
+  nav[aria-label="Хлібні крихти"] ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  nav[aria-label="На цій сторінці"] ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    list-style: none;
+    padding-inline-start: 0;
+  }
+
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  /* Catalog Grid via Flexbox wrap */
+  #catalog > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    list-style: none;
+    padding-inline-start: 0;
+    max-inline-size: none;
+  }
+
+  #catalog > ul > li {
+    display: flex;
+    flex: 1 1 18rem;
+    min-inline-size: 0;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-inline-size: none;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    margin-block-end: 0;
+  }
+
+  .card > p:last-of-type {
+    margin-block-start: auto;
+  }
+
+  /* Filter Form & Chips */
+  #filters form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-m);
+    max-inline-size: none;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .chip__input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .chip:has(.chip__input:checked) {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    border-color: var(--color-accent);
+  }
+
+  .chip:has(.chip__input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   5. CSS Grid Layout & Subgrid (Lab 7)
+   ========================================================================== */
+@layer components {
+  /* Page Shell */
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    min-block-size: 100dvh;
+  }
+
+  .site-header {
+    grid-area: header;
+  }
+
+  main {
+    grid-area: main;
+    min-inline-size: 0;
+  }
+
+  .site-footer {
+    grid-area: footer;
+  }
+
+  /* Catalog Grid */
+  #catalog > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-l);
+  }
+
+  .catalog__empty {
+    grid-column: 1 / -1;
+  }
+
+  /* Subgrid for cards */
+  #catalog > ul > li {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 6;
+  }
+
+  .card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 6;
+    row-gap: var(--space-s);
+  }
+
+  .card img {
+    inline-size: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+  }
+
+  /* Forms Grid */
+  form fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-m);
+  }
+
+  form fieldset > legend,
+  form fieldset > p:has(textarea),
+  form fieldset > p:has([type="checkbox"]) {
+    grid-column: 1 / -1;
+  }
+}
+
+@layer utilities {
+  [hidden] {
+    display: none;
+  }
+
+  [data-action][aria-pressed="true"],
+  [data-action][aria-expanded="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+}

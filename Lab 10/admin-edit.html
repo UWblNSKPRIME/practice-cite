@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редагування: Тіні забутих предків — Адміністрування | ЛР №4</title>
+  <meta name="description" content="Навчальна форма редагування елемента каталогу українського кіно.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/admin-edit-page.js"></script>
+</head>
+<body>
+  <a href="#main">Перейти до основного вмісту</a>
+
+  <header id="top" class="site-header">
+    <p><strong>Українське кіно — навчальний каталог</strong></p>
+    <p>Бабич Кирило, група ІН-42/2. Лабораторна робота №4.</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="details.html">Фільм «Мавка. Лісова пісня»</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav aria-label="Хлібні крихти">
+      <ol>
+        <li><a href="admin.html">Адміністрування</a></li>
+        <li aria-current="page">Редагування: Тіні забутих предків</li>
+      </ol>
+    </nav>
+
+    <h1>Редагування: Тіні забутих предків</h1>
+    <div id="error-summary" tabindex="-1" hidden></div>
+    <form id="edit-form" action="admin.html" method="get">
+      <input type="hidden" name="id" value="film-1">
+
+      <fieldset>
+        <legend>Основні дані</legend>
+        <p>
+          <label for="film-title">Назва фільму</label><br>
+          <input id="film-title" name="title" type="text" required minlength="2" maxlength="120" value="Тіні забутих предків">
+        </p>
+        <p>
+          <label for="film-code">Код позиції</label><br>
+          <input id="film-code" name="code" type="text" required pattern="[A-Z]{2}-[0-9]{3}" value="FM-001" aria-describedby="film-code-hint">
+        </p>
+        <p id="film-code-hint">Формат: дві великі латинські літери, дефіс і три цифри, наприклад FM-001.</p>
+        <p>
+          <label for="film-genre">Жанр</label><br>
+          <select id="film-genre" name="genre" required>
+            <option value="">Оберіть жанр</option>
+            <option value="drama" selected>Драма</option>
+            <option value="history">Історичний</option>
+            <option value="animation">Анімація</option>
+            <option value="documentary">Документальний</option>
+            <option value="thriller">Трилер</option>
+            <option value="sci-fi">Фантастика</option>
+          </select>
+        </p>
+        <p>
+          <label for="film-duration">Тривалість, хв</label><br>
+          <input id="film-duration" name="durationMin" type="number" required min="1" max="600" step="1" value="97">
+        </p>
+        <p>
+          <label for="film-year">Рік виходу</label><br>
+          <input id="film-year" name="releaseYear" type="number" required min="1920" max="2030" step="1" value="1965">
+        </p>
+        <p>
+          <label for="film-added">Дата додавання</label><br>
+          <input id="film-added" name="addedAt" type="date" min="2024-01-01" max="2027-12-31" required value="2026-02-15" aria-describedby="film-added-hint">
+        </p>
+        <p id="film-added-hint">Дата від 2024-01-01 до 2027-12-31.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Опис і наявність</legend>
+        <p>
+          <label for="film-poster">Постер</label><br>
+          <input id="film-poster" name="posterFile" type="file" accept="image/jpeg,image/webp,image/png" aria-describedby="film-poster-hint">
+        </p>
+        <p id="film-poster-hint">Файл JPEG, WebP або PNG. Поле не обов'язкове.</p>
+        <p>
+          <label for="film-description">Короткий сюжет</label><br>
+          <textarea id="film-description" name="description" rows="4" cols="40" maxlength="1000">Історія кохання Івана та Марічки на тлі гуцульських традицій і родинної ворожнечі.</textarea>
+        </p>
+        <p>
+          <label>
+            <input type="checkbox" name="watched" value="true" checked>
+            Переглянуто
+          </label>
+        </p>
+      </fieldset>
+
+      <p>
+        <button type="submit">Зберегти зміни</button>
+        <button type="reset">Скасувати зміни</button>
+      </p>
+    </form>
+    <pre id="preview-json"></pre>
+
+    <p><a href="admin.html">Повернутися до адміністрування</a></p>
+  </main>
+
+  <footer id="contacts" class="site-footer">
+    <h2>Контакти</h2>
+    <address>
+      <p>Автор: Бабич Кирило, група ІН-42/2.</p>
+      <p>Електронна пошта: <a href="mailto:kyrylo.babych@example.edu.ua">kyrylo.babych@example.edu.ua</a></p>
+    </address>
+    <p><a href="admin.html">Адміністрування</a></p>
+    <p>© <time datetime="2026">2026</time> Каталог «Українське кіно».</p>
+    <p><a href="#top">Повернутися догори</a></p>
+  </footer>
+</body>
+</html>
+
