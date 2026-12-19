@@ -1,0 +1,25 @@
+import type { Genre } from './film.js';
+import type { SortKey } from './filter-state.js';
+
+export const PER_PAGE = 6;
+
+export interface CatalogQuery {
+  query: string;
+  category: Genre | 'all';
+  sort: SortKey;
+  page: number;
+}
+
+export const DEFAULT_QUERY: CatalogQuery = {
+  query: '',
+  category: 'all',
+  sort: 'title-asc',
+  page: 1,
+};
+
+export interface Page<T> {
+  data: readonly T[];
+  page: number;
+  pages: number;
+  total: number;
+}
