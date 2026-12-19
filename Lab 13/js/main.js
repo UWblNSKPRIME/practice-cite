@@ -1,0 +1,83 @@
+import { requireElement } from './dom.js';
+import { renderCatalog } from './catalog.js';
+import { handleCatalogClick } from './actions.js';
+import { pluralize } from './format.js';
+import { calculateStats, filterByCategory, getComparator } from './collection.js';
+import { DEFAULT_STATE, readFilterState } from './filters.js';
+import { debounce } from './debounce.js';
+import { renderStats } from './stats.js';
+import { createMockService, readMockOptions } from './mock-service.js';
+import { createLatestRequest, withTimeout } from './latest-request.js';
+import { isAbortError } from './errors.js';
+const listEl = requireElement('#catalog-list', HTMLUListElement);
+const templateEl = requireElement('#film-card-template', HTMLTemplateElement);
+const favCounterEl = requireElement('#favorites-counter', HTMLElement);
+const resultsCounterEl = requireElement('#results-counter', HTMLElement);
+const filterFormEl = requireElement('#filter-form', HTMLFormElement);
+const statsEl = requireElement('#stats-list', HTMLDListElement);
+const service = createMockService(readMockOptions(window.location.search));
+const nextSignal = createLatestRequest();
+let state = { ...DEFAULT_STATE };
+function updateFavoritesCounter() {
+    const count = listEl.querySelectorAll('[data-action="favorite"][aria-pressed="true"]').length;
+    const word = pluralize(count, { one: 'фільм', few: 'фільми', many: 'фільмів', other: 'фільми' });
+    favCounterEl.textContent = `У вибраному ${count} ${word}`;
+}
+async function loadCatalog(currentState, signal) {
+    listEl.setAttribute('aria-busy', 'true');
+    resultsCounterEl.textContent = 'Завантаження…';
+    try {
+        const requestSignal = withTimeout(signal, 5000);
+        const items = await service.searchItems(currentState.query, requestSignal);
+        const filtered = filterByCategory(items, currentState.category).toSorted(getComparator(currentState.sort));
+        const count = renderCatalog(filtered, listEl, templateEl, currentState, items.length);
+        renderStats(calculateStats(filtered), statsEl);
+        const word = pluralize(count, { one: 'фільм', few: 'фільми', many: 'фільмів', other: 'фільми' });
+        resultsCounterEl.textContent = `Знайдено ${count} ${word}`;
+        updateFavoritesCounter();
+    }
+    catch (error) {
+        if (isAbortError(error) && signal.aborted) {
+            return;
+        }
+        resultsCounterEl.textContent = 'Не вдалося завантажити каталог. Спробуйте оновити сторінку.';
+        listEl.replaceChildren();
+        console.error(error);
+    }
+    finally {
+        listEl.removeAttribute('aria-busy');
+    }
+}
+const handleSearchInput = debounce(() => {
+    state = readFilterState(new FormData(filterFormEl));
+    void loadCatalog(state, nextSignal());
+}, 250);
+filterFormEl.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.name === 'query') {
+        handleSearchInput();
+    }
+});
+filterFormEl.addEventListener('change', (event) => {
+    if (!(event.target instanceof HTMLInputElement && event.target.name === 'query')) {
+        state = readFilterState(new FormData(filterFormEl));
+        void loadCatalog(state, nextSignal());
+    }
+});
+filterFormEl.addEventListener('submit', (event) => {
+    event.preventDefault();
+    state = readFilterState(new FormData(filterFormEl));
+    void loadCatalog(state, nextSignal());
+});
+filterFormEl.addEventListener('reset', () => {
+    state = { ...DEFAULT_STATE };
+    void loadCatalog(state, nextSignal());
+});
+listEl.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('[data-action="reset-filters"]')) {
+        filterFormEl.reset();
+        return;
+    }
+    handleCatalogClick(event, listEl, updateFavoritesCounter);
+});
+void loadCatalog(state, nextSignal());
+//# sourceMappingURL=main.js.map
